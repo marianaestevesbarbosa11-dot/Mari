@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mari* – Graphic designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcf8;--fg:#141413;--muted:#a9a79f;--soft:#6b6a64;--line:#141413;--card:#f1eee6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121210;--fg:#f3f1ea;--muted:#5f5d56;--soft:#9a978d;--line:#f3f1ea;--card:#1c1b18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121210;--fg:#f3f1ea;--muted:#5f5d56;--soft:#9a978d;--line:#f3f1ea;--card:#1c1b18;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 13px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+
+.home{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.name{position:absolute;left:18px;bottom:84px;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font:700 clamp(84px,19vh,190px)/.9 "Courier Prime","Courier New",monospace;letter-spacing:-.04em}
+.name sup{font-size:.4em;line-height:0}
+.intro{position:absolute;left:24px;top:20px;max-width:230px;margin:0}
+.menu{position:absolute;right:24px;top:20px;display:flex;gap:44px}
+.menu a:hover{opacity:.55}
+
+.stage{position:absolute;left:150px;right:calc(min(24vw,340px) + 70px);top:90px;bottom:90px}
+.tile{position:absolute;display:block}
+.tile .lab{display:block;margin-bottom:6px}
+.tile .img{display:block;width:100%;background:var(--g);filter:blur(11px);opacity:.7;transition:filter .45s,opacity .45s,transform .45s}
+.tile.on .img{filter:none;opacity:1}
+.tile:nth-child(1){left:0;top:20%;width:20%}.tile:nth-child(1) .img{aspect-ratio:3/4}
+.tile:nth-child(2){left:24%;top:60%;width:19%}.tile:nth-child(2) .img{aspect-ratio:1}
+.tile:nth-child(3){left:20%;top:0;width:15%}.tile:nth-child(3) .img{aspect-ratio:4/3}
+.tile:nth-child(4){left:42%;top:30%;width:12%}.tile:nth-child(4) .img{aspect-ratio:3/4}
+.tile:nth-child(5){left:52%;top:58%;width:18%}.tile:nth-child(5) .img{aspect-ratio:4/5}
+.tile:nth-child(6){left:62%;top:4%;width:22%}.tile:nth-child(6) .img{aspect-ratio:1}
+
+.list{position:absolute;right:24px;top:24vh;bottom:84px;width:min(24vw,340px);border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);transition:color .3s}
+.row.on{color:var(--fg)}
+.row b{display:block;font-weight:400}
+.row i{font-style:italic}
+.cap{position:absolute;left:150px;bottom:20px;font-size:16px}
+.talk{position:absolute;right:24px;bottom:20px}
+.talk a{text-decoration:underline;text-underline-offset:2px}
+
+.block{padding:80px 24px;display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:1px solid var(--line)}
+.block h2{margin:0;font-weight:400;font-size:13px}
+.block p{margin:0 0 1em;font-size:clamp(18px,2vw,26px);line-height:1.4;max-width:46ch}
+.block a.mail{font-size:clamp(26px,5vw,64px);letter-spacing:-.03em;border-bottom:1px solid currentColor}
+
+/* project page */
+.proj{padding:20px 24px 0}
+.back{display:inline-block;margin-bottom:18px;color:var(--soft)}
+.back:hover{color:var(--fg)}
+.p-hero{aspect-ratio:16/8;background:var(--tone)}
+.p-head{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,6vw,100px);padding:40px 0 48px}
+.p-head h1{margin:0 0 18px;font:500 clamp(34px,5vw,68px)/1.05 Inter,sans-serif;letter-spacing:-.03em}
+.p-head p{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:56ch}
+.p-meta{margin:0;align-self:end}
+.p-meta div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.p-meta dt{color:var(--soft)}.p-meta dd{margin:0;text-align:right}
+.p-gallery{display:grid;gap:16px}
+.g-full{aspect-ratio:16/9;background:var(--card)}
+.g-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g-pair i{display:block;aspect-ratio:4/5;background:var(--card)}
+.g-pair i:first-child{background:var(--tone)}
+.g-note{max-width:44ch;padding:32px 0;margin:0 auto;font-size:clamp(18px,1.7vw,22px);line-height:1.45}
+.p-next{display:block;margin-top:64px;padding-bottom:48px}
+.p-next .n-img{aspect-ratio:16/6;background:var(--tone-next);margin-bottom:12px}
+.p-next span{display:block;color:var(--soft)}
+.p-next strong{font:500 clamp(26px,3.6vw,48px)/1.1 Inter,sans-serif;letter-spacing:-.03em}
+
+@media (max-width:860px){
+  .home{height:auto;min-height:0;padding:20px 18px 32px}
+  .name,.intro,.menu,.stage,.tile,.list,.cap,.talk{position:static}
+  .name{writing-mode:horizontal-tb;transform:none;font-size:30vw;margin:36px 0 18px}
+  .intro{max-width:none}
+  .menu{position:absolute;right:18px;top:20px;gap:24px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tile{width:auto!important}
+  .tile .img{filter:none;opacity:1}
+  .list,.cap{display:none}
+  .talk{margin-top:28px}
+  .block{grid-template-columns:1fr;padding:56px 18px}
+  .proj{padding:20px 18px 0}
+  .p-head{grid-template-columns:1fr}
+  .p-hero{aspect-ratio:4/3}
+  .g-pair{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .img,.row{transition:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<div id="home">
+  <section class="home">
+    <p class="intro">mari*<br>I design, make and think.<br>Based in Lisbon.<br>This is my portfolio.</p>
+    <nav class="menu" aria-label="Main"><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <h1 class="name">mari<sup>*</sup></h1>
+    <div class="stage" id="stage"></div>
+    <nav class="list" id="list" aria-label="Projects"></nav>
+    <div class="cap" id="cap"></div>
+    <p class="talk">Talk to me.<br><a href="mailto:hello@example.com">Email</a>/ <a href="#contact">Instagram</a>/ <a href="#contact">Behance</a></p>
+  </section>
+  <section class="block" id="about">
+    <h2>About</h2>
+    <div><p>I’m a graphic designer based in Lisbon, working with identity, print and editorial projects. I like to keep the marks of the making visible: the smudge, the off-register print, the second draft.</p><p>Replace this text with your own story and the way you like to work.</p></div>
+  </section>
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <div><a class="mail" href="mailto:hello@example.com">hello@example.com</a></div>
+  </section>
+</div>
+
+<article class="proj" id="project" hidden>
+  <a class="back" href="#top">Back to work</a>
+  <div class="p-hero" role="img" aria-label="Placeholder for the main project image"></div>
+  <div class="p-head">
+    <div><h1 id="p-title"></h1><p>A short paragraph about the brief: who the client is, what they needed and what made it interesting. Replace it with your own words.</p></div>
+    <dl class="p-meta">
+      <div><dt>Client</dt><dd>Client name</dd></div>
+      <div><dt>Year</dt><dd id="p-year"></dd></div>
+      <div><dt>Services</dt><dd id="p-kind"></dd></div>
+      <div><dt>With</dt><dd>Collaborator name</dd></div>
+    </dl>
+  </div>
+  <div class="p-gallery">
+    <div class="g-full" role="img" aria-label="Placeholder image"></div>
+    <p class="g-note">Use a note like this to explain a decision, show a sketch or share a mistake that changed the direction.</p>
+    <div class="g-pair"><i></i><i></i></div>
+    <div class="g-full" role="img" aria-label="Placeholder image"></div>
+  </div>
+  <a class="p-next" id="p-next" href="#project-two"><div class="n-img"></div><span>Next project</span><strong id="p-next-title"></strong></a>
+</article>
+</main>
+<script>
+(function(){
+  var P=[
+    ['project-one','Project one','Identity','2026','#1c3a40','#0b1114'],
+    ['project-two','Project two','Editorial','2025','#b9c4ff','#6f7fd6'],
+    ['project-three','Project three','Packaging','2025','#c89a5a','#6b4520'],
+    ['project-four','Project four','Poster series','2024','#e8e2d0','#cfc6aa'],
+    ['project-five','Project five','Book design','2024','#d84a3a','#7a1d16'],
+    ['project-six','Project six','Web design','2023','#9aa39a','#3d453f']
+  ];
+  function g(p){return 'linear-gradient(160deg,'+p[4]+','+p[5]+')';}
+  function n(i){return '(0'+(i+1)+')';}
+  var stage=document.getElementById('stage'),list=document.getElementById('list'),cap=document.getElementById('cap');
+  var tiles=[],rows=[];
+  P.forEach(function(p,i){
+    var t=document.createElement('a');t.className='tile';t.href='#'+p[0];t.style.setProperty('--g',g(p));
+    t.innerHTML='<span class="lab">'+n(i)+'</span><span class="img"></span>';
+    stage.appendChild(t);tiles.push(t);
+    var r=document.createElement('a');r.className='row';r.href='#'+p[0];
+    r.innerHTML='<span><b>'+p[1]+'</b>'+p[2]+'</span><i>'+n(i)+'</i>';
+    list.appendChild(r);rows.push(r);
+    [t,r].forEach(function(el){
+      el.addEventListener('mouseenter',function(){set(i);});
+      el.addEventListener('focus',function(){set(i);});
+    });
+  });
+  function set(i){
+    tiles.forEach(function(t,k){t.classList.toggle('on',k===i);});
+    rows.forEach(function(r,k){r.classList.toggle('on',k===i);});
+    cap.textContent=P[i][1];
+  }
+  set(0);
+
+  var el=document.getElementById('clock');
+  var home=document.getElementById('home'),pr=document.getElementById('project');
+  function route(){
+    var h=location.hash.slice(1),was=!pr.hidden,idx=-1;
+    P.forEach(function(p,i){if(p[0]===h)idx=i;});
+    if(idx>-1){
+      var p=P[idx],nx=P[(idx+1)%P.length];
+      document.getElementById('p-title').textContent=p[1];
+      document.getElementById('p-year').textContent=p[3];
+      document.getElementById('p-kind').textContent=p[2];
+      document.getElementById('p-next-title').textContent=nx[1];
+      document.getElementById('p-next').setAttribute('href','#'+nx[0]);
+      pr.style.setProperty('--tone',g(p));
+      pr.style.setProperty('--tone-next',g(nx));
+      document.title=p[1]+' – mari*';
+      home.hidden=true;pr.hidden=false;window.scrollTo(0,0);
+    }else{
+      pr.hidden=true;home.hidden=false;document.title='mari* – Graphic designer';
+      if(was){var t=document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0);}
+    }
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
